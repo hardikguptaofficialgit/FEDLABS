@@ -139,8 +139,10 @@ export function AnalyticsDashboard() {
         </div>
       </header>
 
-      <main className="unify-main-bg mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="relative z-10 space-y-6">
+      <div className="relative">
+        <div className="unify-main-bg" aria-hidden="true" />
+        <main className="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="space-y-6">
           {/* Title & Global Filters */}
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
@@ -285,8 +287,9 @@ export function AnalyticsDashboard() {
               />
             </div>
           )}
-        </div>
-      </main>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

@@ -15,6 +15,7 @@ type SidebarView = "chat" | "channels" | "accounts" | "team" | "runs";
 
 type ChatSidebarProps = {
   sidebarOpen: boolean;
+  mobileOpen?: boolean;
   activeThreadId: string;
   threads: ChatThread[];
   view: SidebarView;
@@ -24,6 +25,7 @@ type ChatSidebarProps = {
 
 export function ChatSidebar({
   sidebarOpen,
+  mobileOpen = false,
   activeThreadId,
   threads,
   view,
@@ -42,8 +44,12 @@ export function ChatSidebar({
 
   return (
     <aside
-      className={`unify-sidebar flex shrink-0 flex-col transition-[width] duration-200 ${
-        sidebarOpen ? "w-[260px] border-r" : "w-0 overflow-hidden border-r-0"
+      className={`unify-sidebar fixed inset-y-0 left-0 z-40 flex h-full w-[260px] shrink-0 flex-col border-r transition-all duration-200 md:static md:z-auto ${
+        mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+      } ${
+        sidebarOpen
+          ? "md:w-[260px] md:border-r"
+          : "md:w-0 md:overflow-hidden md:border-r-0"
       }`}
     >
       <div className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-3">

@@ -120,16 +120,16 @@ export function AccountPerformanceTable({
                           {acc.handle}
                         </p>
                         <p className="truncate text-xs text-white/45">
-                          {meta.label} · {acc.followers.toLocaleString()} followers
+                          {meta.label} · {acc.followers.toLocaleString("en-US")} followers
                         </p>
                       </div>
                     </div>
                   </td>
                   <td className="py-3 px-3 text-right font-medium text-white/85">
-                    {acc.impressions.toLocaleString()}
+                    {acc.impressions.toLocaleString("en-US")}
                   </td>
                   <td className="py-3 px-3 text-right text-white/75">
-                    {acc.replies.toLocaleString()}
+                    {acc.replies.toLocaleString("en-US")}
                   </td>
                   <td className="py-3 px-3 text-right text-white/85">
                     {acc.engagementRate.toFixed(1)}%

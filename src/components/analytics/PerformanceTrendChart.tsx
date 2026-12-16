@@ -29,18 +29,20 @@ export function PerformanceTrendChart({
   const range = maxVal - minVal || 1;
 
   const width = 720;
-  const height = 220;
-  const padX = 24;
-  const padY = 20;
+  const height = 240;
+  const padX = 28;
+  const padTop = 20;
+  const padBottom = 32;
   const plotW = width - padX * 2;
-  const plotH = height - padY * 2;
+  const plotH = height - padTop - padBottom;
 
   const coords = data.map((point, idx) => {
     const x =
       data.length > 1
         ? padX + (idx / (data.length - 1)) * plotW
         : padX + plotW / 2;
-    const y = padY + plotH - ((point[selectedMetric] - minVal) / range) * plotH;
+    const y =
+      padTop + plotH - ((point[selectedMetric] - minVal) / range) * plotH;
     return { x, y, point };
   });
 
@@ -51,8 +53,8 @@ export function PerformanceTrendChart({
   const areaPath =
     coords.length > 0
       ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${
-          padY + plotH
-        } L ${coords[0].x.toFixed(1)} ${padY + plotH} Z`
+          padTop + plotH
+        } L ${coords[0].x.toFixed(1)} ${padTop + plotH} Z`
       : "";
 
   const activePoint =
@@ -103,7 +105,7 @@ export function PerformanceTrendChart({
           </defs>
 
           {[0, 0.25, 0.5, 0.75, 1].map((step) => {
-            const y = padY + plotH * step;
+            const y = padTop + plotH * step;
             return (
               <line
                 key={step}
@@ -139,9 +141,18 @@ export function PerformanceTrendChart({
                 stroke="#0f1115"
                 strokeWidth="1.5"
               />
+              <text
+                x={c.x}
+                y={height - 8}
+                textAnchor="middle"
+                fill="rgba(255,255,255,0.45)"
+                fontSize="11"
+              >
+                {c.point.label}
+              </text>
               <rect
                 x={c.x - 18}
-                y={padY}
+                y={padTop}
                 width={36}
                 height={plotH}
                 fill="transparent"
@@ -153,17 +164,11 @@ export function PerformanceTrendChart({
           ))}
         </svg>
 
-        <div className="mt-2 flex items-center justify-between px-4 text-[11px] text-white/40">
-          {data.map((point) => (
-            <span key={point.date}>{point.label}</span>
-          ))}
-        </div>
-
         {activePoint && (
           <div className="pointer-events-none absolute right-4 top-2 rounded-lg border border-white/15 bg-[#0f1115]/95 px-3 py-2 text-xs shadow-lg backdrop-blur">
             <p className="font-medium text-white/70">{activePoint.point.label}</p>
             <p className="mt-0.5 font-display text-sm font-semibold text-[#ffae43]">
-              {activePoint.point[selectedMetric].toLocaleString()}{" "}
+              {activePoint.point[selectedMetric].toLocaleString("en-US")}{" "}
               <span className="text-[11px] font-normal text-white/50">
                 {selectedMetric}
               </span>

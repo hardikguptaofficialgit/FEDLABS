@@ -102,13 +102,13 @@ export function AgentPerformanceTable({ agents }: AgentPerformanceTableProps) {
                   </div>
                 </td>
                 <td className="py-3 px-3 text-right text-white/80">
-                  {agent.actionsCount.toLocaleString()}
+                  {agent.actionsCount.toLocaleString("en-US")}
                 </td>
                 <td className="py-3 px-3 text-right text-white/80">
-                  {agent.repliesGenerated.toLocaleString()}
+                  {agent.repliesGenerated.toLocaleString("en-US")}
                 </td>
                 <td className="py-3 px-3 text-right text-white/85">
-                  {agent.engagementGenerated.toLocaleString()}
+                  {agent.engagementGenerated.toLocaleString("en-US")}
                 </td>
                 <td className="py-3 px-3 text-right font-semibold text-[#ffae43]">
                   {agent.conversionSignals}
