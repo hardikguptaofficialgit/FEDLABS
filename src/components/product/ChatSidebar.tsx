@@ -2,9 +2,11 @@
 
 import {
   CaretDown,
+  ChartBar,
   MagnifyingGlass,
   NotePencil,
 } from "@phosphor-icons/react";
+import Link from "next/link";
 import { UnifyLogo } from "@/components/brand/UnifyLogo";
 import type { ChatThread } from "@/types";
 import { useMemo, useState } from "react";
@@ -57,6 +59,13 @@ export function ChatSidebar({
           <NotePencil weight="fill" size={17} className="text-white/70" />
           New chat
         </button>
+        <Link
+          href="/analytics"
+          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white"
+        >
+          <ChartBar weight="fill" size={17} className="text-[#ffae43]" />
+          Analytics
+        </Link>
         <label className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-white/50 transition-colors focus-within:bg-white/[0.05] focus-within:text-white/75">
           <MagnifyingGlass weight="fill" size={17} className="text-white/40" />
           <span className="sr-only">Search chats</span>

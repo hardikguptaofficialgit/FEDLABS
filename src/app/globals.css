@@ -1,6 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
+  --font-inter: "Inter";
+  --font-outfit: "Outfit";
   --page-bg: #1c1c1c;
   --surface: #0f1115;
   --surface-deep: #110a09;
