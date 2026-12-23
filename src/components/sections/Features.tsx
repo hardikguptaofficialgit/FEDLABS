@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react";
 import { features, flagshipProduct } from "@/lib/content";
 import { featureIconMap } from "@/lib/feature-icons";
 import { IconBadge } from "@/components/ui/IconBadge";
-import { TechCard } from "@/components/ui/TechCard";
+import { TechCard, TechChip } from "@/components/ui/TechCard";
 
 export function Features() {
   return (
@@ -30,24 +32,57 @@ export function Features() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => {
             const Icon = featureIconMap[feature.icon];
-            return (
+            const isApproval = feature.id === "approval";
+
+            const card = (
               <TechCard
                 key={feature.id}
                 as="article"
                 size="sm"
-                innerClassName="p-5"
+                variant={isApproval ? "featured" : "default"}
+                className={
+                  isApproval
+                    ? "h-full cursor-pointer transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_0_44px_-8px_rgba(255,138,0,0.4)]"
+                    : "h-full"
+                }
+                innerClassName="flex h-full flex-col p-5"
               >
-                <div className="mb-4">
+                <div className="mb-4 flex items-start justify-between gap-2">
                   <IconBadge icon={Icon} size="sm" />
+                  {isApproval && <TechChip accent>Open workflow</TechChip>}
                 </div>
                 <h3 className="text-sm font-bold text-text-primary">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-text-muted">
+                <p className="mt-2 flex-1 text-xs leading-relaxed text-text-muted">
                   {feature.teaser}
                 </p>
+                {isApproval && (
+                  <div className="mt-4 flex items-center gap-1.5 border-t border-white/[0.08] pt-3 text-xs font-semibold text-[#ffae43]">
+                    <span>Launch approval studio</span>
+                    <ArrowRight
+                      weight="bold"
+                      size={13}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </div>
+                )}
               </TechCard>
             );
+
+            if (isApproval) {
+              return (
+                <Link
+                  key={feature.id}
+                  href="/approvals"
+                  className="group block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8a00]"
+                >
+                  {card}
+                </Link>
+              );
+            }
+
+            return card;
           })}
         </div>
       </div>
