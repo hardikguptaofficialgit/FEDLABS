@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
+import { SessionProviderWrapper } from "@/components/providers/SessionProviderWrapper";
 import "./globals.css";
 
 const inter = Inter({
-  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 const outfit = Outfit({
-  variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -35,8 +34,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} h-full`}>
-      <body className="flex min-h-full flex-col font-sans antialiased">
-        {children}
+      <body className="flex min-h-full flex-col bg-page-bg text-text-primary font-sans antialiased">
+        <SessionProviderWrapper>{children}</SessionProviderWrapper>
       </body>
     </html>
   );
